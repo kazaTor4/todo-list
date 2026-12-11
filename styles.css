@@ -32,7 +32,7 @@ h1 {
   color: #f7fcf5;
   font-size: clamp(2.7rem, 8vw, 4.65rem);
   font-weight: 750;
-  letter-spacing: -.07em;
+  letter-spacing: -.03em;
   line-height: 1.05;
 }
 
@@ -136,6 +136,7 @@ button { cursor: pointer; }
   min-height: 2.75rem;
   align-items: center;
   gap: .7rem;
+  line-height: 1.4;
   padding-block: .45rem;
   cursor: pointer;
 }
