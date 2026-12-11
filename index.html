@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12291f">
+  <meta name="description" content="Добавляйте задачи, отмечайте выполненные и возвращайтесь к списку в любое время.">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="intro">
+      <h1>Список задач<span aria-hidden="true">.</span></h1>
+      <p>Добавляйте дела и отмечайте, что уже сделано.</p>
+    </header>
+
+    <section class="board" aria-labelledby="tasks-heading">
+      <header class="board-header">
+        <div class="board-heading">
+          <h2 id="tasks-heading">Мои задачи</h2>
+          <p id="task-count" role="status">Выполнено 0 из 0</p>
+        </div>
+        <progress id="progress" value="0" max="1" aria-label="Доля выполненных задач"></progress>
+      </header>
+
+      <form id="task-form">
+        <label class="visually-hidden" for="task-input">Новая задача</label>
+        <input id="task-input" name="task" type="text" required maxlength="160"
+          autocomplete="off" placeholder="Что нужно сделать?">
+        <button type="submit" class="add-button"><span aria-hidden="true">+</span> Добавить</button>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <ul id="task-list" aria-labelledby="tasks-heading" hidden></ul>
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">✓</span>
+        <p>Пока нет задач</p>
+        <span>Добавьте первую в поле выше.</span>
+      </div>
+    </section>
+
+    <p class="storage-note">Список сохраняется в этом браузере.</p>
+  </main>
+</body>
+</html>

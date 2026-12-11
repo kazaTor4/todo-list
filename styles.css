@@ -1,0 +1,209 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #12291f;
+  color: #172c22;
+  font-synthesis: none;
+  --muted: #536458;
+  --green: #245940;
+  --line: #dce5dc;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 42% 3%, #254b37 0%, #12291f 62%);
+}
+
+.workspace {
+  width: min(100% - 2rem, 44rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 11vh, 7rem) 3rem;
+}
+
+.intro { margin: 0 0 1.9rem; }
+
+h1, h2, p { margin: 0; }
+
+h1 {
+  color: #f7fcf5;
+  font-size: clamp(2.7rem, 8vw, 4.65rem);
+  font-weight: 750;
+  letter-spacing: -.07em;
+  line-height: 1.05;
+}
+
+h1 span { color: #bfe78a; }
+.intro p { margin-top: .85rem; color: #d1e0d2; line-height: 1.5; }
+
+.board {
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid #fcfff8;
+  border-radius: 1.5rem;
+  background: #f8faf4;
+  box-shadow: 0 1.5rem 4rem #091a1370;
+}
+
+.board-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+
+h2 { font-size: 1.3rem; letter-spacing: -.035em; }
+#task-count { color: var(--muted); font-size: .875rem; }
+
+progress {
+  display: block;
+  width: 100%;
+  height: .4rem;
+  margin-block: .8rem 1.5rem;
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #e0e9dc;
+  color: var(--green);
+}
+
+progress::-webkit-progress-bar { background: #e0e9dc; }
+progress::-webkit-progress-value { background: var(--green); }
+progress::-moz-progress-bar { background: var(--green); }
+
+form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; }
+input, button { font: inherit; }
+
+#task-input {
+  min-width: 0;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: .7rem .9rem;
+  border: 1px solid #afc0b0;
+  border-radius: .7rem;
+  background: #fff;
+  color: inherit;
+}
+
+#task-input::placeholder { color: #627064; }
+
+button { cursor: pointer; }
+
+.add-button {
+  display: inline-flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: .7rem;
+  background: var(--green);
+  color: #fff;
+  font-weight: 650;
+}
+
+.add-button span { font-size: 1.25rem; line-height: 1; }
+.add-button:hover { background: #193f2d; }
+
+:focus-visible { outline: 3px solid #2d7550; outline-offset: 3px; }
+
+#task-list {
+  display: grid;
+  gap: .5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  padding: .2rem .35rem .2rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: #fff;
+}
+
+.task label {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .7rem;
+  padding-block: .45rem;
+  cursor: pointer;
+}
+
+.task input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.task label span { overflow-wrap: anywhere; }
+.task input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+.delete-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: .45rem;
+  background: transparent;
+  color: #5f6962;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.delete-button:hover { background: #f9e8e4; color: #8a312a; }
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  margin-top: 1rem;
+  padding: 2rem 1rem;
+  border: 1px dashed #bdcdbd;
+  border-radius: .85rem;
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: .3rem;
+  place-items: center;
+  border-radius: .65rem;
+  background: #e6efde;
+  color: var(--green);
+  font-size: 1.25rem;
+}
+
+.empty-state p { font-weight: 700; }
+.empty-state > span:last-child { color: var(--muted); font-size: .875rem; }
+.storage-note { margin-top: 1rem; color: #c2d5c6; font-size: .875rem; }
+.error { margin-top: .75rem; color: #8a312a; font-size: .875rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 28rem) {
+  form { grid-template-columns: 1fr; }
+}
